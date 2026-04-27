@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scotland | Copa do Mundo 2026</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        scotland: {
+                            blue: '#001489',
+                            dark: '#0a0a0a',
+                            light: '#f5f5f5',
+                            accent: '#FFC600'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Anton', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Styles */
+        body { background-color: #f5f5f5; overflow-x: hidden; }
+        
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(0,20,137,0.3), rgba(10,10,10,0.9)), url('https://www.soccerblog.com.br/wp-content/uploads/2020/11/capa-5-770x515.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Glassmorphism */
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .image-hover-zoom {
+            transition: transform 0.7s ease;
+        }
+        .image-hover-zoom:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans text-scotland-dark antialiased selection:bg-scotland-blue selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 text-white">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3 group">
+                <img src="Seleção_Escocesa_logo.png" alt="Escudo Escócia" class="h-12 w-12 transition-transform group-hover:scale-110" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/Scottish_Football_Association_logo.svg/800px-Scottish_Football_Association_logo.svg.png'">
+                <span class="font-display tracking-widest text-xl uppercase hidden sm:block">Scotland</span>
+            </a>
+            <div class="hidden md:flex gap-6 text-sm font-semibold tracking-wide uppercase">
+                <a href="#time" class="hover:text-scotland-accent transition-colors">O Time</a>
+                <a href="#historia" class="hover:text-scotland-accent transition-colors">História</a>
+                <a href="#estadios" class="hover:text-scotland-accent transition-colors">Copa 26</a>
+                <a href="#pais" class="hover:text-scotland-accent transition-colors">O País</a>
+                <a href="#cultura" class="hover:text-scotland-accent transition-colors">Cultura</a>
+                <a href="#galeria" class="hover:text-scotland-accent transition-colors">Galeria</a>
+            </div>
+            <a href="#newsletter" class="bg-white text-scotland-dark px-5 py-2 rounded-full text-sm font-bold hover:bg-scotland-accent hover:text-scotland-dark transition-all">Assinar</a>
+        </div>
+    </nav>
+
+    <!-- 1. Home / Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative px-6">
+        <div class="text-center z-10 mt-20">
+            <span class="text-scotland-accent font-bold tracking-[0.3em] uppercase text-sm md:text-base block mb-4 reveal">A Jornada Começa Aqui</span>
+            <h1 class="font-display text-7xl md:text-9xl text-white uppercase tracking-tight mb-6 reveal drop-shadow-2xl">The Tartan<br>Army</h1>
+            <p class="text-white text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 reveal">Rumo à América do Norte. A paixão de uma nação inteira carregada no peito.</p>
+            <div class="reveal">
+                <a href="#time" class="inline-flex items-center gap-2 bg-scotland-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-scotland-blue transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Conheça a Seleção <i class="ph ph-arrow-right font-bold"></i>
+                </a>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="ph ph-caret-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- 2. Sobre a Seleção (O Time) -->
+    <section id="time" class="py-24 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center reveal">
+                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-2">Plantel 2026</h2>
+                <h3 class="font-display text-5xl md:text-6xl text-scotland-dark uppercase mb-4">Os Guerreiros</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Comandados pelo técnico <strong>Steve Clarke</strong>, a seleção carinhosamente chamada de "The Tartan Army" mescla juventude e a força da Premier League para o desafio na América.</p>
+            </div>
+
+            <!-- Cards de Jogadores -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Jogador 1 -->
+                <div class="group relative overflow-hidden bg-gray-100 rounded-2xl reveal cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1935&auto=format&fit=crop" alt="Andrew Robertson" class="w-full h-96 object-cover grayscale group-hover:grayscale-0 transition-all duration-700 image-hover-zoom">
+                    <div class="absolute bottom-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent text-white">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-scotland-accent font-bold text-xs uppercase tracking-widest block mb-1">Capitão</span>
+                                <h4 class="font-display text-3xl uppercase">A. Robertson</h4>
+                                <p class="text-gray-300 text-sm">32 anos • Lateral Esquerdo</p>
+                            </div>
+                            <span class="font-display text-5xl text-white/20 group-hover:text-white/40 transition-colors">3</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Jogador 2 -->
+                <div class="group relative overflow-hidden bg-gray-100 rounded-2xl reveal cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?q=80&w=2070&auto=format&fit=crop" alt="Scott McTominay" class="w-full h-96 object-cover grayscale group-hover:grayscale-0 transition-all duration-700 image-hover-zoom">
+                    <div class="absolute bottom-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent text-white">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-scotland-accent font-bold text-xs uppercase tracking-widest block mb-1">Artilheiro</span>
+                                <h4 class="font-display text-3xl uppercase">S. McTominay</h4>
+                                <p class="text-gray-300 text-sm">29 anos • Meio-campista</p>
+                            </div>
+                            <span class="font-display text-5xl text-white/20 group-hover:text-white/40 transition-colors">4</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Jogador 3 -->
+                <div class="group relative overflow-hidden bg-gray-100 rounded-2xl reveal cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?q=80&w=1964&auto=format&fit=crop" alt="John McGinn" class="w-full h-96 object-cover grayscale group-hover:grayscale-0 transition-all duration-700 image-hover-zoom">
+                    <div class="absolute bottom-0 w-full p-6 bg-gradient-to-t from-black/90 to-transparent text-white">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-scotland-accent font-bold text-xs uppercase tracking-widest block mb-1">Motor</span>
+                                <h4 class="font-display text-3xl uppercase">John McGinn</h4>
+                                <p class="text-gray-300 text-sm">31 anos • Meio-campista</p>
+                            </div>
+                            <span class="font-display text-5xl text-white/20 group-hover:text-white/40 transition-colors">7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Break / Manifesto (Inspirado no estilo tipográfico da Nike) -->
+    <section class="bg-scotland-blue py-32 px-6 flex items-center justify-center text-center overflow-hidden">
+        <div class="reveal">
+            <h2 class="font-display text-5xl md:text-8xl text-white uppercase leading-[0.9] tracking-tight">
+                NÃO É APENAS FUTEBOL.<br>
+                <span class="text-scotland-accent">É UMA NAÇÃO</span><br>
+                EM CAMPO.
+            </h2>
+        </div>
+    </section>
+
+    <!-- 3. História nas Copas -->
+    <section id="historia" class="py-24 bg-scotland-light px-6">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+            <div class="w-full lg:w-1/2 reveal">
+                <img src="https://www.soccerblog.com.br/wp-content/uploads/2020/11/capa-5-770x515.jpg" alt="História do Futebol" class="rounded-3xl shadow-2xl w-full">
+            </div>
+            <div class="w-full lg:w-1/2 reveal">
+                <h2 class="text-sm font-bold text-scotland-blue uppercase tracking-widest mb-2">Legado</h2>
+                <h3 class="font-display text-5xl text-scotland-dark uppercase mb-6">O Passado Glorioso</h3>
+                <p class="text-gray-600 mb-6 text-lg">Embora ainda busque seu primeiro título mundial, a Escócia possui uma das torcidas mais vibrantes do mundo e participou de <strong>8 Copas do Mundo</strong>. Suas melhores lembranças vêm das décadas de 70 e 80.</p>
+                
+                <div class="border-l-4 border-scotland-blue pl-6 py-2 my-8">
+                    <h4 class="font-bold text-xl mb-2">1978: O Gol de Archie Gemmill</h4>
+                    <p class="text-gray-600">Um dos momentos mais icônicos da história das Copas ocorreu contra a poderosa Holanda, quando Archie Gemmill driblou três defensores antes de marcar um gol antológico na vitória escocesa por 3 a 2.</p>
+                </div>
+                
+                <div class="flex gap-4 items-center mt-8">
+                    <div class="text-center bg-white p-4 rounded-xl shadow-sm min-w[120px]">
+                        <span class="block font-display text-4xl text-scotland-blue">8</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Participações</span>
+                    </div>
+                    <div class="text-center bg-white p-4 rounded-xl shadow-sm min-w[120px]">
+                        <span class="block font-display text-4xl text-scotland-blue">11º</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Melhor Posição (1974)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. O Caminho em 2026 -->
+    <section id="estadios" class="py-24 bg-scotland-dark text-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="text-sm font-bold text-scotland-accent uppercase tracking-widest mb-2">Rota 2026</h2>
+                    <h3 class="font-display text-5xl uppercase mb-4">Sedes e Batalhas</h3>
+                    <p class="text-gray-400 text-lg">Sorteada no <strong>Grupo D</strong> (Simulação), a Escócia fará sua jornada inaugural na Costa Leste dos Estados Unidos, buscando a tão sonhada classificação para as oitavas.</p>
+                </div>
+                <div class="mt-6 md:mt-0 text-right">
+                    <span class="block text-gray-500 text-sm font-bold uppercase tracking-widest mb-1">Adversários do Grupo</span>
+                    <span class="block font-display text-2xl text-white">🏴󠁧󠁢󠁳󠁣󠁴󠁿 ESC • 🇺🇸 EUA • 🇸🇳 SEN • 🇯🇵 JAP</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Estádio 1 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer h-[400px]">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNl8qKaWK4YSbkrqF49aPvfb3OffVBs7tO3g&s" alt="MetLife Stadium" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 image-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <span class="bg-scotland-blue text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Jogo 1 & 2</span>
+                        <h4 class="font-display text-4xl mb-1">MetLife Stadium</h4>
+                        <p class="text-gray-300 font-light"><i class="ph-fill ph-map-pin text-scotland-accent"></i> Nova York / Nova Jersey, EUA</p>
+                        <p class="text-sm text-gray-400 mt-2">Capacidade: 82.500</p>
+                    </div>
+                </div>
+                <!-- Estádio 2 -->
+                <div class="group relative rounded-2xl overflow-hidden reveal cursor-pointer h-[400px]" style="transition-delay: 100ms;">
+                    <img src="https://img1.10bestmedia.com/Images/Photos/406154/Gillette-Stadium_54_990x660.jpg?auto=webp&width=3840&quality=75" alt="Gillette Stadium" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 image-hover-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <span class="bg-scotland-accent text-scotland-dark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Jogo 3</span>
+                        <h4 class="font-display text-4xl mb-1">Gillette Stadium</h4>
+                        <p class="text-gray-300 font-light"><i class="ph-fill ph-map-pin text-scotland-accent"></i> Boston, EUA</p>
+                        <p class="text-sm text-gray-400 mt-2">Capacidade: 65.878</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. O País & 6. Cultura (Combinados em uma grande seção de imersão) -->
+    <section id="pais" class="py-24 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-2">Muito além do campo</h2>
+                <h3 class="font-display text-5xl text-scotland-dark uppercase">Descubra a Escócia</h3>
+            </div>
+
+            <!-- Dados Geográficos / História -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+                <div class="reveal">
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <i class="ph ph-globe-hemisphere-east text-4xl text-scotland-blue mb-3"></i>
+                            <h4 class="text-sm text-gray-500 uppercase tracking-wider font-bold mb-1">Continente</h4>
+                            <p class="font-display text-2xl">Europa (Reino Unido)</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <i class="ph ph-buildings text-4xl text-scotland-blue mb-3"></i>
+                            <h4 class="text-sm text-gray-500 uppercase tracking-wider font-bold mb-1">Capital</h4>
+                            <p class="font-display text-2xl">Edimburgo</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <i class="ph ph-users text-4xl text-scotland-blue mb-3"></i>
+                            <h4 class="text-sm text-gray-500 uppercase tracking-wider font-bold mb-1">População</h4>
+                            <p class="font-display text-2xl">~5.4 Milhões</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <i class="ph ph-translate text-4xl text-scotland-blue mb-3"></i>
+                            <h4 class="text-sm text-gray-500 uppercase tracking-wider font-bold mb-1">Idiomas</h4>
+                            <p class="font-bold text-gray-800">Inglês, Scots, Gaélico</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        A Escócia é uma terra de lendas, castelos imponentes e paisagens dramáticas. Desde a misteriosa região das <strong>Highlands (Terras Altas)</strong> até as ruas históricas de Edimburgo — dominadas pelo icônico Castelo de Edimburgo — o país respira história, tendo sido berço de invenções cruciais para a humanidade e de batalhas épicas por independência.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=2070&auto=format&fit=crop" alt="Castelo na Escócia" class="rounded-3xl shadow-xl w-full h-[500px] object-cover">
+                </div>
+            </div>
+
+            <div id="cultura" class="border-t border-gray-200 pt-24">
+                <h3 class="font-display text-4xl text-scotland-dark uppercase text-center mb-12 reveal">Tradição & Cultura</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Gastronomia -->
+                    <div class="bg-scotland-light rounded-2xl overflow-hidden reveal">
+                        <img src="https://blog.tuimusement.com/wp-content/uploads/2020/05/Cover-Scottish-Food-Haggis-and-whisky.jpeg" alt="Prato Típico" class="w-full h-56 object-cover">
+                        <div class="p-8">
+                            <span class="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Gastronomia</span>
+                            <h4 class="font-display text-2xl mb-3">O Famoso Haggis</h4>
+                            <p class="text-gray-600 text-sm">O prato nacional da Escócia. Um pudim salgado feito com miúdos de ovelha, aveia, cebola e especiarias, tradicionalmente acompanhado de "neeps and tatties" (nabo e purê de batata).</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Música -->
+                    <div class="bg-scotland-light rounded-2xl overflow-hidden reveal" style="transition-delay: 100ms;">
+                        <img src="https://todososcaminhos.com/wp-content/uploads/2017/07/5-1024x687.jpg" alt="Gaita de Fole" class="w-full h-56 object-cover">
+                        <div class="p-8">
+                            <span class="bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Música e Arte</span>
+                            <h4 class="font-display text-2xl mb-3">Gaita de Foles e Kilts</h4>
+                            <p class="text-gray-600 text-sm">O som imponente da Great Highland Bagpipe (gaita de fole) ecoa a identidade escocesa, frequentemente tocada por músicos trajando os tradicionais Kilts estampados em Tartan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Curiosidades -->
+                    <div class="bg-scotland-blue text-white rounded-2xl p-8 reveal flex flex-col justify-center" style="transition-delay: 200ms;">
+                        <span class="text-scotland-accent text-xs font-bold uppercase tracking-wider mb-4 block">Você Sabia?</span>
+                        <h4 class="font-display text-3xl mb-6">Curiosidades</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-scotland-accent mt-1 text-xl"></i>
+                                <p class="text-sm">O animal nacional oficial da Escócia é o <strong>Unicórnio</strong>, escolhido no século XII por representar nobreza e pureza celta.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-scotland-accent mt-1 text-xl"></i>
+                                <p class="text-sm">Os escoceses inventaram o <strong>Golfe</strong> no século XV. O esporte nasceu nas costas leste do país.</p>
+                            </li>
+                             <li class="flex items-start gap-3">
+                                <i class="ph-fill ph-check-circle text-scotland-accent mt-1 text-xl"></i>
+                                <p class="text-sm">Eles disputaram a <strong>primeira partida internacional</strong> de futebol da história, em 1872, contra a Inglaterra (0x0).</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Galeria de Imagens -->
+    <section id="galeria" class="py-2 bg-white">
+        <!-- Uso de CSS Grid com colunas e linhas variadas para dar estilo de mosaico -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 w-full px-2">
+            <div class="col-span-2 md:col-span-2 row-span-2 h-[400px] md:h-[600px] overflow-hidden rounded-xl reveal">
+                <img src="https://cdn.green.wizard.com.br/wp-content/uploads/2025/12/03160746/view-down-the-royal-mile-edinburgh-scotland-picture-id502686875-1.jpg" class="w-full h-full object-cover image-hover-zoom" alt="Paisagem Escocesa">
+            </div>
+            <div class="h-[196px] md:h-[296px] overflow-hidden rounded-xl reveal">
+                <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover image-hover-zoom" alt="Estádio de Futebol">
+            </div>
+            <div class="h-[196px] md:h-[296px] overflow-hidden rounded-xl reveal">
+                <img src="https://images.unsplash.com/photo-1602075432748-82d264e2b463?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover image-hover-zoom" alt="Fãs torcendo">
+            </div>
+            <div class="col-span-2 h-[196px] md:h-[296px] overflow-hidden rounded-xl reveal">
+                <img src="https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/bltd3555fc7d4327a96/686a8fc7177f446dd363fd68/iStock-1142517878-MOBILE_HEADER.jpg?fit=crop&disable=upscale&auto=webp&quality=60&crop=smart" class="w-full h-full object-cover image-hover-zoom" alt="Rua de Edimburgo">
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Fique por Dentro (Newsletter / Contato) & Footer -->
+    <section id="newsletter" class="bg-scotland-dark text-white pt-24 pb-12 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-6 mb-24">
+            <div class="text-center mb-10 reveal">
+                <h3 class="font-display text-4xl uppercase mb-2">Fique por Dentro</h3>
+                <p class="text-gray-400">Junte-se à Tartan Army e receba as últimas notícias sobre ingressos, convocações e novidades para a Copa do Mundo de 2026.</p>
+            </div>
+            
+            <!-- Formulário -->
+            <div id="form-container" class="bg-white/5 p-8 md:p-12 rounded-3xl border border-white/10 backdrop-blur-md reveal">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Nome Completo</label>
+                            <input type="text" required class="w-full bg-transparent border-b-2 border-gray-600 px-0 py-3 text-white focus:outline-none focus:border-scotland-accent transition-colors" placeholder="Ex: William Wallace">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">E-mail</label>
+                            <input type="email" required class="w-full bg-transparent border-b-2 border-gray-600 px-0 py-3 text-white focus:outline-none focus:border-scotland-accent transition-colors" placeholder="william@email.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-gray-400 mb-2">Assunto</label>
+                        <select required class="w-full bg-scotland-dark border-b-2 border-gray-600 px-0 py-3 text-white focus:outline-none focus:border-scotland-accent transition-colors appearance-none cursor-pointer">
+                            <option value="" disabled selected>Selecione uma opção...</option>
+                            <option value="noticias">Receber Notícias Diárias</option>
+                            <option value="ingressos">Informações sobre Ingressos</option>
+                            <option value="loja">Produtos e Camisas</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-scotland-accent text-scotland-dark font-display uppercase tracking-widest py-4 rounded-full text-xl hover:bg-white transition-all duration-300 mt-4">
+                        Inscrever-se Agora
+                    </button>
+                </form>
+
+                <!-- Mensagem de Sucesso (Oculta por padrão) -->
+                <div id="success-message" class="hidden text-center py-10">
+                    <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="ph ph-check text-4xl text-white font-bold"></i>
+                    </div>
+                    <h4 class="font-display text-3xl uppercase mb-2">Inscrição Confirmada!</h4>
+                    <p class="text-gray-300">Você agora faz parte da Tartan Army. Verifique sua caixa de entrada em breve.</p>
+                    <button id="reset-form" class="mt-8 text-scotland-accent underline hover:text-white transition-colors text-sm uppercase tracking-wider">Voltar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Minimalista estilo Nike -->
+        <div class="max-w-7xl mx-auto px-6 border-t border-gray-800 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <img src="Seleção_Escocesa_logo.png" alt="SFA Logo" class="h-10 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer" onerror="this.style.display='none'">
+                <span class="text-xs text-gray-500 font-bold tracking-widest uppercase">© 2026 Scottish Football Association</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph-fill ph-instagram-logo text-2xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph-fill ph-twitter-logo text-2xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="ph-fill ph-youtube-logo text-2xl"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript para interatividade (Scroll effects e Form Validation) -->
+    <script>
+        // 1. Efeito de fundo no Navbar ao rolar a página
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 2. Animação de "Revelar" elementos ao rolar (Intersection Observer)
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Opcional: observer.unobserve(entry.target); se quiser animar apenas 1 vez
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        reveals.forEach(reveal => {
+            revealOnScroll.observe(reveal);
+        });
+
+        // 3. Lógica do Formulário (Simulação de Envio Front-end)
+        const form = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+        const resetBtn = document.getElementById('reset-form');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o envio real para o backend
+            
+            // Verifica se o formulário é válido (HTML5 validation já cuida do "required")
+            if (form.checkValidity()) {
+                // Esconde o formulário usando animação simples
+                form.style.opacity = '0';
+                setTimeout(() => {
+                    form.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                    // Animação de entrada da mensagem
+                    successMessage.animate([
+                        { opacity: 0, transform: 'scale(0.95)' },
+                        { opacity: 1, transform: 'scale(1)' }
+                    ], { duration: 400, fill: 'forwards' });
+                }, 300);
+            }
+        });
+
+        // Botão para voltar ao formulário inicial
+        resetBtn.addEventListener('click', () => {
+            form.reset(); // Limpa os campos
+            successMessage.classList.add('hidden');
+            form.classList.remove('hidden');
+            setTimeout(() => {
+                form.style.opacity = '1';
+            }, 50);
+        });
+    </script>
+</body>
+</html>
